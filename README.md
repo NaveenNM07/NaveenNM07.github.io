@@ -11,6 +11,7 @@ Personal portfolio website showcasing my projects, technical skills, internship 
 ## Live Links
 - **GitHub:** [github.com/NaveenNM07](https://github.com/NaveenNM07)
 - **LinkedIn:** [linkedin.com/in/s--naveen](https://www.linkedin.com/in/s--naveen/)
+- **portfolio:** [naveennm07.github.io/](https://naveennm07.github.io/)
 
 ## Featured Projects
 1. **AI Document Parser** — Full-Stack PDF-to-JSON extraction system (`FastAPI`, `Groq API`, `PyMuPDF`, `Streamlit`, `Docker`)
