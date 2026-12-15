@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Naveen S — AI & Data Science Graduate | Python Developer | Software Engineer</title>
+  <meta name="description" content="Portfolio of Naveen S — Artificial Intelligence & Data Science Graduate, Python Developer, and Software Engineer specializing in LLMs, RAG, FastAPI, Django, and Workflow Automation." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- Ambient Feather Particle Canvas -->
+  <canvas id="featherCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Ambient Eclipse Orb -->
+  <div class="fixed -top-36 -right-36 w-[520px] h-[520px] rounded-full pointer-events-none z-0 pulse-aura"
+       style="background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);"></div>
+
+  <!-- Left Edge Slide-Out Drawer Handle -->
+  <button id="sidebarEdgeHandle" onclick="toggleSidebar(true)"
+          aria-label="Open Navigation Drawer"
+          class="fixed left-0 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-2 py-4 px-2 rounded-r-xl glass-card border-l-0 hover:px-3 transition-all cursor-pointer group">
+    <i data-lucide="panel-left-open" class="w-4 h-4 accent-text group-hover:scale-110 transition-transform"></i>
+    <span class="font-mono-code text-[10px] tracking-[0.25em] uppercase [writing-mode:vertical-lr] rotate-180 text-gray-300 group-hover:text-white">
+      NAV MENU
+    </span>
+  </button>
+
+  <!-- Slide-Out Command Sidebar -->
+  <div id="sidebarOverlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity"></div>
+  <aside id="commandSidebar"
+         class="fixed top-0 left-0 h-full w-80 max-w-[86vw] z-50 glass-card border-y-0 border-l-0 -translate-x-full transition-transform duration-300 flex flex-col justify-between p-6">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b accent-border">
+        <div class="flex items-center gap-3">
+          <!-- Custom Geometric Eclipse Crest SVG -->
+          <svg class="w-9 h-9 spin-slow" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="44" stroke="#dc2626" stroke-width="4" />
+            <circle cx="50" cy="50" r="26" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="10 6" />
+            <circle cx="50" cy="50" r="10" fill="#dc2626" />
+            <path d="M50 8 C62 28, 62 40, 50 50 C38 40, 38 28, 50 8 Z" fill="#dc2626" opacity="0.85"/>
+            <path d="M86 71 C63 72, 53 66, 50 50 C63 45, 74 51, 86 71 Z" fill="#dc2626" opacity="0.85"/>
+            <path d="M14 71 C26 51, 37 45, 50 50 C47 66, 37 72, 14 71 Z" fill="#dc2626" opacity="0.85"/>
+          </svg>
+          <div>
+            <p class="font-display font-bold tracking-wider text-base">NAVEEN S</p>
+            <p class="font-mono-code text-[11px] accent-text">COMMAND DRAWER</p>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="p-2 rounded-lg hover:bg-white/10 transition cursor-pointer" aria-label="Close Menu">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="mt-6 space-y-1.5" id="sidebarLinks">
+        <a href="#hero" onclick="toggleSidebar(false)" class="nav-spy flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10 transition">
+          <i data-lucide="compass" class="w-4 h-4 accent-text"></i> Overview
+        </a>
+        <a href="#about" onclick="toggleSidebar(false)" class="nav-spy flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10 transition">
+          <i data-lucide="user-check" class="w-4 h-4 accent-text"></i> About &amp; Approach
+        </a>
+        <a href="#experience" onclick="toggleSidebar(false)" class="nav-spy flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10 transition">
+          <i data-lucide="briefcase" class="w-4 h-4 accent-text"></i> Experience &amp; Education
+        </a>
+        <a href="#projects" onclick="toggleSidebar(false)" class="nav-spy flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10 transition">
+          <i data-lucide="folder-git-2" class="w-4 h-4 accent-text"></i> Featured Projects (06)
+        </a>
+        <a href="#skills" onclick="toggleSidebar(false)" class="nav-spy flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10 transition">
+          <i data-lucide="cpu" class="w-4 h-4 accent-text"></i> Skills &amp; Certifications
+        </a>
+        <a href="#contact" onclick="toggleSidebar(false)" class="nav-spy flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium hover:bg-white/10 transition">
+          <i data-lucide="send" class="w-4 h-4 accent-text"></i> Contact &amp; Connect
+        </a>
+      </nav>
+
+      <!-- Interactive Environment Controls -->
+      <div class="mt-6 pt-5 border-t accent-border space-y-3">
+        <p class="font-mono-code text-[11px] uppercase tracking-widest text-gray-400">Visual Controls</p>
+        <button onclick="toggleBloodMoon()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl accent-soft-bg border accent-border text-xs font-medium hover:opacity-90 transition cursor-pointer">
+          <span class="flex items-center gap-2">
+            <i data-lucide="moon" class="w-4 h-4 accent-text"></i>
+            <span id="themeLabel">Blood Moon Mode: OFF</span>
+          </span>
+          <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-black/40">SWITCH</span>
+        </button>
+
+        <button onclick="toggleFeathers()" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl accent-soft-bg border accent-border text-xs font-medium hover:opacity-90 transition cursor-pointer">
+          <span class="flex items-center gap-2">
+            <i data-lucide="feather" class="w-4 h-4 accent-text"></i>
+            <span id="featherLabel">Raven Feathers: ON</span>
+          </span>
+          <span class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-black/40">TOGGLE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Sidebar Quick Actions -->
+    <div class="pt-4 border-t accent-border space-y-2.5">
+      <button onclick="toggleSidebar(false); openEmailDrawer();" class="w-full py-2.5 px-4 rounded-xl accent-bg text-white text-xs font-semibold flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer">
+        <i data-lucide="mail" class="w-4 h-4"></i> Send Raven (Email Me)
+      </button>
+      <button onclick="downloadATSResume()" class="w-full py-2.5 px-4 rounded-xl border accent-border text-xs font-semibold flex items-center justify-center gap-2 hover:bg-white/10 transition cursor-pointer">
+        <i data-lucide="download" class="w-4 h-4 accent-text"></i> Download ATS Resume
+      </button>
+    </div>
+  </aside>
+
+  <!-- Top Sticky Navbar -->
+  <header class="sticky top-0 z-30 glass-card border-x-0 border-t-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button onclick="toggleSidebar(true)" class="p-2 rounded-lg accent-soft-bg border accent-border hover:scale-105 transition cursor-pointer" aria-label="Open Sidebar">
+          <i data-lucide="menu" class="w-5 h-5 accent-text"></i>
+        </button>
+        <a href="#hero" class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full accent-bg animate-ping"></span>
+          <span class="font-display font-bold tracking-widest text-lg">NAVEEN S</span>
+        </a>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-medium text-gray-300">
+        <a href="#about" class="hover:text-white transition">About</a>
+        <a href="#experience" class="hover:text-white transition">Experience</a>
+        <a href="#projects" class="hover:text-white transition">Projects</a>
+        <a href="#skills" class="hover:text-white transition">Skills</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleBloodMoon()" title="Switch Crimson Eclipse / Blood Moon Theme"
+                class="p-2 rounded-lg border accent-border hover:bg-white/10 transition cursor-pointer">
+          <i data-lucide="flame" class="w-4 h-4 accent-text"></i>
+        </button>
+        <button onclick="openEmailDrawer()"
+                class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border accent-border text-xs font-semibold hover:bg-white/10 transition cursor-pointer">
+          <i data-lucide="send" class="w-3.5 h-3.5 accent-text"></i> Email Me
+        </button>
+        <button onclick="downloadATSResume()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg accent-bg text-white text-xs font-semibold hover:brightness-110 transition cursor-pointer shadow-lg shadow-red-950/40">
+          <i data-lucide="file-down" class="w-3.5 h-3.5"></i> Resume
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="py-16 md:py-24 grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-8 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full accent-soft-bg border accent-border">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="font-mono-code text-xs font-medium tracking-wide">Open to Entry-Level Python, AI &amp; Software Engineer</span>
+        </div>
+
+        <div class="space-y-3">
+          <p class="font-mono-code text-xs uppercase tracking-[0.28em] accent-text">Salem, Tamil Nadu, India • Portfolio 2026</p>
+          <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight">
+            NAVEEN S
+          </h1>
+          <h2 class="text-lg sm:text-xl md:text-2xl font-semibold text-gray-200">
+            Artificial Intelligence &amp; Data Science Graduate <span class="accent-text">|</span> Python Developer <span class="accent-text">|</span> Software Engineer
+          </h2>
+        </div>
+
+        <p class="text-sm sm:text-base text-gray-300 leading-relaxed max-w-2xl">
+          Building practical software solutions with <strong class="text-white">Python, Generative AI, LLMs, RAG, FastAPI, Django, and SQL</strong>. Strong foundation in Object-Oriented Programming, Data Structures, and Database Management Systems—focused on clean code and real-world engineering impact.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl accent-bg text-white text-sm font-semibold hover:brightness-110 transition shadow-lg shadow-red-950/50">
+            <i data-lucide="layers" class="w-4 h-4"></i> View Projects
+          </a>
+          <button onclick="downloadATSResume()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-card text-sm font-semibold hover:bg-white/10 transition cursor-pointer">
+            <i data-lucide="download" class="w-4 h-4 accent-text"></i> Download Resume
+          </button>
+          <button onclick="openResumePreview()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border accent-border text-sm font-medium hover:bg-white/10 transition cursor-pointer">
+            <i data-lucide="eye" class="w-4 h-4 accent-text"></i> ATS Preview
+          </button>
+          <button onclick="openEmailDrawer()" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl border accent-border text-sm font-medium hover:bg-white/10 transition cursor-pointer">
+            <i data-lucide="mail" class="w-4 h-4 accent-text"></i> Contact Me
+          </button>
+        </div>
+
+        <!-- Direct Social Links -->
+        <div class="flex flex-wrap items-center gap-5 pt-2 text-xs font-mono-code text-gray-400">
+          <a href="https://github.com/NaveenNM07" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-white transition">
+            <i data-lucide="github" class="w-4 h-4 accent-text"></i> github.com/NaveenNM07
+          </a>
+          <a href="https://www.linkedin.com/in/s--naveen/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-white transition">
+            <i data-lucide="linkedin" class="w-4 h-4 accent-text"></i> linkedin.com/in/s--naveen
+          </a>
+          <button onclick="copyEmail()" class="flex items-center gap-1.5 hover:text-white transition cursor-pointer">
+            <i data-lucide="copy" class="w-4 h-4 accent-text"></i> naveennave6867@gmail.com
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Side Interactive Eclipse Core Card -->
+      <div class="lg:col-span-4">
+        <div class="glass-card rounded-2xl p-6 relative overflow-hidden">
+          <div class="flex flex-col items-center text-center space-y-5">
+            <!-- Rotating Crimson Eclipse Emblem -->
+            <div class="relative w-32 h-32 flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full accent-soft-bg blur-xl"></div>
+              <svg class="w-28 h-28 spin-slow relative z-10" viewBox="0 0 120 120" fill="none">
+                <circle cx="60" cy="60" r="54" stroke="#dc2626" stroke-width="3.5" />
+                <circle cx="60" cy="60" r="38" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="8 6" />
+                <circle cx="60" cy="60" r="12" fill="#dc2626" />
+                <path d="M60 10 C74 34, 74 48, 60 60 C46 48, 46 34, 60 10 Z" fill="#dc2626" opacity="0.88"/>
+                <path d="M103 85 C76 86, 64 79, 60 60 C75 54, 88 61, 103 85 Z" fill="#dc2626" opacity="0.88"/>
+                <path d="M17 85 C32 61, 45 54, 60 60 C56 79, 44 86, 17 85 Z" fill="#dc2626" opacity="0.88"/>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 w-full pt-2">
+              <div class="p-3 rounded-xl bg-black/35 border accent-border">
+                <p class="font-display text-lg font-bold accent-text">7.99</p>
+                <p class="text-[11px] text-gray-400">B.Tech CGPA</p>
+              </div>
+              <div class="p-3 rounded-xl bg-black/35 border accent-border">
+                <p class="font-display text-lg font-bold accent-text">06</p>
+                <p class="text-[11px] text-gray-400">AI &amp; Web Builds</p>
+              </div>
+              <div class="p-3 rounded-xl bg-black/35 border accent-border">
+                <p class="font-display text-lg font-bold accent-text">04</p>
+                <p class="text-[11px] text-gray-400">Certifications</p>
+              </div>
+            </div>
+
+            <div class="w-full text-left p-3.5 rounded-xl bg-black/40 border accent-border space-y-1.5">
+              <p class="font-mono-code text-[11px] accent-text uppercase tracking-wider">Core Engineering Focus</p>
+              <p class="text-xs text-gray-300 leading-relaxed">
+                Python Backend • LLM &amp; RAG Pipelines • FastAPI &amp; Django • n8n Automation • SQL Databases
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT & 4-STEP ENGINEERING APPROACH -->
+    <section id="about" class="py-14 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b accent-border pb-4">
+        <div>
+          <p class="font-mono-code text-xs accent-text uppercase tracking-widest">01 // Profile &amp; Methodology</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">About Me &amp; Engineering Approach</h2>
+        </div>
+        <span class="font-mono-code text-xs text-gray-400">B.Tech AI &amp; DS • 2022–2026</span>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-7 space-y-4 text-sm sm:text-base text-gray-300 leading-relaxed">
+          <p>
+            I am a <strong class="text-white">B.Tech Artificial Intelligence and Data Science</strong> graduate from SNS College of Engineering, Coimbatore (CGPA: 7.99/10), with a strong focus on <strong class="text-white">Python development, Generative AI, backend engineering, and workflow automation</strong>.
+          </p>
+          <p>
+            My hands-on development experience spans building full-stack LLM document parsers, culturally aware multimodal content generators, automated job discovery pipelines, personal finance systems, and interactive React + Gemini applications.
+          </p>
+          <p>
+            I prioritize writing clean, modular, and well-tested code, debugging issues systematically, and continuously learning practical technologies that solve real-world business and user problems.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-3.5">
+          <div class="glass-card rounded-xl p-4 flex items-start gap-3.5">
+            <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded-lg accent-soft-bg accent-text border accent-border">01</span>
+            <div>
+              <h3 class="font-semibold text-sm text-white">Understand</h3>
+              <p class="text-xs text-gray-400 mt-0.5">Analyze problem statements, edge cases, data flow, and expected outcomes before writing code.</p>
+            </div>
+          </div>
+          <div class="glass-card rounded-xl p-4 flex items-start gap-3.5">
+            <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded-lg accent-soft-bg accent-text border accent-border">02</span>
+            <div>
+              <h3 class="font-semibold text-sm text-white">Build</h3>
+              <p class="text-xs text-gray-400 mt-0.5">Architect modular APIs, databases, and AI pipelines using Python, FastAPI, Django, and React.</p>
+            </div>
+          </div>
+          <div class="glass-card rounded-xl p-4 flex items-start gap-3.5">
+            <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded-lg accent-soft-bg accent-text border accent-border">03</span>
+            <div>
+              <h3 class="font-semibold text-sm text-white">Test &amp; Debug</h3>
+              <p class="text-xs text-gray-400 mt-0.5">Validate JSON schemas, API endpoints, and UI flows to ensure reliable execution.</p>
+            </div>
+          </div>
+          <div class="glass-card rounded-xl p-4 flex items-start gap-3.5">
+            <span class="font-mono-code text-xs font-bold px-2.5 py-1 rounded-lg accent-soft-bg accent-text border accent-border">04</span>
+            <div>
+              <h3 class="font-semibold text-sm text-white">Improve</h3>
+              <p class="text-xs text-gray-400 mt-0.5">Refine latency, prompt precision, and deployment workflows across Docker and cloud platforms.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION -->
+    <section id="experience" class="py-14 space-y-8">
+      <div class="border-b accent-border pb-4">
+        <p class="font-mono-code text-xs accent-text uppercase tracking-widest">02 // Track Record</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Experience &amp; Education</h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Experience Card -->
+        <div class="glass-card rounded-2xl p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 font-mono-code text-xs accent-text uppercase tracking-wider">
+              <i data-lucide="briefcase" class="w-4 h-4"></i> Internship Experience
+            </span>
+            <span class="text-xs px-2.5 py-1 rounded-full accent-soft-bg border accent-border">Full Stack</span>
+          </div>
+
+          <div>
+            <h3 class="text-lg font-bold text-white">Full Stack Development Intern</h3>
+            <p class="text-sm font-medium accent-text">Marcello Tech</p>
+          </div>
+
+          <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 list-disc pl-4">
+            <li>Contributed to full-stack web development tasks, building responsive user interfaces with <strong class="text-white">HTML, CSS, and JavaScript</strong>.</li>
+            <li>Assisted in server-side programming, database connectivity, and client-server communication modules.</li>
+            <li>Gained hands-on exposure to web application development workflows, debugging, and cross-functional team collaboration.</li>
+          </ul>
+        </div>
+
+        <!-- Education Timeline -->
+        <div class="glass-card rounded-2xl p-6 space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 font-mono-code text-xs accent-text uppercase tracking-wider">
+              <i data-lucide="graduation-cap" class="w-4 h-4"></i> Academic Background
+            </span>
+          </div>
+
+          <div class="space-y-5 border-l-2 accent-border pl-4 ml-1">
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full accent-bg absolute -left-[23px] top-1"></span>
+              <span class="font-mono-code text-xs accent-text">2022 – 2026</span>
+              <h3 class="text-base font-bold text-white mt-0.5">B.Tech in Artificial Intelligence and Data Science</h3>
+              <p class="text-xs sm:text-sm text-gray-300">SNS College of Engineering, Coimbatore</p>
+              <p class="inline-block mt-1.5 font-mono-code text-xs px-2.5 py-0.5 rounded accent-soft-bg border accent-border text-white">
+                CGPA: 7.99 / 10
+              </p>
+            </div>
+
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-gray-500 absolute -left-[23px] top-1"></span>
+              <span class="font-mono-code text-xs text-gray-400">2021 – 2022</span>
+              <h3 class="text-base font-bold text-white mt-0.5">Higher Secondary Certificate (HSC)</h3>
+              <p class="text-xs sm:text-sm text-gray-300">Municipal Boys Higher Secondary School, Salem</p>
+              <p class="inline-block mt-1.5 font-mono-code text-xs px-2.5 py-0.5 rounded bg-white/5 border accent-border text-gray-300">
+                Percentage: 72%
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS (06) -->
+    <section id="projects" class="py-14 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b accent-border pb-4">
+        <div>
+          <p class="font-mono-code text-xs accent-text uppercase tracking-widest">03 // Selected Builds</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Featured Projects</h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2" id="projectFilters">
+          <button onclick="filterProjects('all')" data-filter="all" class="filter-btn active-filter px-3 py-1.5 rounded-lg text-xs font-semibold accent-bg text-white cursor-pointer transition">All (06)</button>
+          <button onclick="filterProjects('genai')" data-filter="genai" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium glass-card hover:bg-white/10 cursor-pointer transition">Gen-AI &amp; LLMs</button>
+          <button onclick="filterProjects('backend')" data-filter="backend" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium glass-card hover:bg-white/10 cursor-pointer transition">Backend &amp; Automation</button>
+          <button onclick="filterProjects('frontend')" data-filter="frontend" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-medium glass-card hover:bg-white/10 cursor-pointer transition">React &amp; Web</button>
+        </div>
+      </div>
+
+      <div id="projectsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via script.js -->
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SKILLS & CERTIFICATIONS -->
+    <section id="skills" class="py-14 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b accent-border pb-4">
+        <div>
+          <p class="font-mono-code text-xs accent-text uppercase tracking-widest">04 // Arsenal &amp; Credentials</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Technical Skills &amp; Certifications</h2>
+        </div>
+        <p class="font-mono-code text-xs text-gray-400">Click any skill or certificate to inspect</p>
+      </div>
+
+      <!-- Interactive Skill Inspector Banner -->
+      <div id="skillInspector" class="glass-card rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <span class="font-mono-code text-[11px] accent-text uppercase tracking-wider">Skill Inspector</span>
+          <h3 id="inspectorTitle" class="text-base font-bold text-white">Python &amp; Generative AI Ecosystem</h3>
+          <p id="inspectorDesc" class="text-xs sm:text-sm text-gray-300">Click any skill badge below to view where it was applied across Naveen's projects and internship.</p>
+        </div>
+        <span id="inspectorTag" class="font-mono-code text-xs px-3 py-1.5 rounded-lg accent-soft-bg border accent-border accent-text shrink-0">
+          Interactive Mode
+        </span>
+      </div>
+
+      <!-- Skill Categories Grid -->
+      <div id="skillsContainer" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Populated dynamically via script.js -->
+      </div>
+
+      <!-- Certifications Grid -->
+      <div class="pt-4 space-y-4">
+        <h3 class="font-display text-xl font-bold flex items-center gap-2">
+          <i data-lucide="award" class="w-5 h-5 accent-text"></i> Verified Certifications
+        </h3>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="certificationsGrid">
+          <!-- Populated dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & CONNECT -->
+    <section id="contact" class="py-14">
+      <div class="glass-card rounded-3xl p-7 sm:p-10 relative overflow-hidden">
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-flex items-center gap-2 font-mono-code text-xs accent-text uppercase tracking-widest">
+              <i data-lucide="radio" class="w-4 h-4"></i> Open to Entry-Level Opportunities
+            </span>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold">Let’s Build Meaningful Software Together</h2>
+            <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+              Actively seeking entry-level <strong class="text-white">Python Developer, AI/ML Engineer, and Software Engineer</strong> roles. Reach out directly via email, LinkedIn, or GitHub.
+            </p>
+
+            <div class="flex flex-wrap gap-3 pt-2">
+              <button onclick="openEmailDrawer()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl accent-bg text-white text-sm font-semibold hover:brightness-110 transition cursor-pointer">
+                <i data-lucide="send" class="w-4 h-4"></i> Send Raven (Email Me)
+              </button>
+              <a href="https://www.linkedin.com/in/s--naveen/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-card text-sm font-semibold hover:bg-white/10 transition">
+                <i data-lucide="linkedin" class="w-4 h-4 accent-text"></i> LinkedIn
+              </a>
+              <a href="https://github.com/NaveenNM07" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-card text-sm font-semibold hover:bg-white/10 transition">
+                <i data-lucide="github" class="w-4 h-4 accent-text"></i> GitHub
+              </a>
+              <button onclick="downloadATSResume()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border accent-border text-sm font-semibold hover:bg-white/10 transition cursor-pointer">
+                <i data-lucide="file-down" class="w-4 h-4 accent-text"></i> Download Resume
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-3 bg-black/35 p-5 rounded-2xl border accent-border">
+            <div class="flex items-center justify-between text-xs sm:text-sm py-2 border-b accent-border">
+              <span class="text-gray-400">Email</span>
+              <button onclick="copyEmail()" class="font-mono-code text-white hover:underline flex items-center gap-1.5 cursor-pointer">
+                naveennave6867@gmail.com <i data-lucide="copy" class="w-3.5 h-3.5 accent-text"></i>
+              </button>
+            </div>
+            <div class="flex items-center justify-between text-xs sm:text-sm py-2 border-b accent-border">
+              <span class="text-gray-400">Phone</span>
+              <span class="font-mono-code text-white">+91-6383621267</span>
+            </div>
+            <div class="flex items-center justify-between text-xs sm:text-sm py-2 border-b accent-border">
+              <span class="text-gray-400">Location</span>
+              <span class="text-white">Salem, Tamil Nadu, India</span>
+            </div>
+            <div class="flex items-center justify-between text-xs sm:text-sm py-2">
+              <span class="text-gray-400">Target Roles</span>
+              <span class="accent-text font-medium text-right">Python / AI / Software Engineer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 border-t accent-border mt-12 py-8 text-center text-xs text-gray-400">
+    <div class="max-w-6xl mx-auto px-4 space-y-2">
+      <p class="font-display font-bold text-sm text-white tracking-widest">NAVEEN S</p>
+      <p>Artificial Intelligence &amp; Data Science Graduate | Python Developer | Software Engineer</p>
+      <p class="text-gray-500">© 2026 Naveen S. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING QUICK-ACCESS DOCK (Bottom Right) -->
+  <div class="fixed bottom-5 right-5 z-40 flex items-center gap-2 p-2 rounded-2xl glass-card shadow-2xl">
+    <button onclick="openEmailDrawer()" title="Send Raven (Email Me)" class="p-2.5 rounded-xl accent-bg text-white hover:brightness-110 transition cursor-pointer">
+      <i data-lucide="mail" class="w-4 h-4"></i>
+    </button>
+    <button onclick="downloadATSResume()" title="Download ATS Resume PDF" class="p-2.5 rounded-xl hover:bg-white/10 transition cursor-pointer">
+      <i data-lucide="file-down" class="w-4 h-4 accent-text"></i>
+    </button>
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to Top" class="p-2.5 rounded-xl hover:bg-white/10 transition cursor-pointer">
+      <i data-lucide="arrow-up" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- SEND RAVEN (EMAIL ME) SLIDE-OVER DRAWER -->
+  <div id="emailDrawerOverlay" onclick="closeEmailDrawer()" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden"></div>
+  <div id="emailDrawer" class="fixed top-0 right-0 h-full w-96 max-w-[92vw] z-50 glass-card border-y-0 border-r-0 translate-x-full transition-transform duration-300 p-6 flex flex-col justify-between overflow-y-auto">
+    <div class="space-y-5">
+      <div class="flex items-center justify-between pb-4 border-b accent-border">
+        <div>
+          <p class="font-mono-code text-[11px] accent-text uppercase">Direct Dispatch</p>
+          <h3 class="font-display text-xl font-bold">Send a Message</h3>
+        </div>
+        <button onclick="closeEmailDrawer()" class="p-2 rounded-lg hover:bg-white/10 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- One-Click Copy Address Box -->
+      <div class="p-3.5 rounded-xl bg-black/45 border accent-border flex items-center justify-between gap-2">
+        <div class="truncate">
+          <p class="text-[11px] text-gray-400">Direct Recipient</p>
+          <p class="font-mono-code text-xs text-white truncate">naveennave6867@gmail.com</p>
+        </div>
+        <button onclick="copyEmail()" class="px-3 py-1.5 rounded-lg accent-soft-bg border accent-border text-xs font-semibold accent-text hover:bg-white/10 shrink-0 cursor-pointer">
+          Copy
+        </button>
+      </div>
+
+      <!-- Quick Subject Presets -->
+      <div class="space-y-2">
+        <label class="text-xs text-gray-400">Quick Subject Preset</label>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="setEmailPreset('Python Developer Role — Interview Opportunity')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border accent-border hover:bg-white/10 cursor-pointer">Python Role</button>
+          <button type="button" onclick="setEmailPreset('AI / Gen-AI Engineer Opportunity')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border accent-border hover:bg-white/10 cursor-pointer">AI / Gen-AI Role</button>
+          <button type="button" onclick="setEmailPreset('Software Engineer Fresher Opening')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white/5 border accent-border hover:bg-white/10 cursor-pointer">SDE Fresher</button>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Subject</label>
+          <input id="emailSubjectInput" type="text" value="Entry-Level Python / AI Developer Opportunity"
+                 class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border accent-border text-xs text-white focus:outline-none focus:border-red-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-400 mb-1">Message</label>
+          <textarea id="emailBodyInput" rows="4"
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border accent-border text-xs text-white focus:outline-none focus:border-red-500">Hi Naveen,
+
+I reviewed your portfolio and would like to connect regarding an entry-level Python / AI / Software Engineering opportunity.
+
+Best regards,</textarea>
+        </div>
+      </div>
+
+      <!-- Multiple Reliable Launchers -->
+      <div class="space-y-2.5 pt-1">
+        <button onclick="launchGmailCompose()" class="w-full py-3 px-4 rounded-xl accent-bg text-white text-xs font-semibold flex items-center justify-center gap-2 hover:brightness-110 transition cursor-pointer">
+          <i data-lucide="external-link" class="w-4 h-4"></i> Open in Gmail (Browser)
+        </button>
+        <button onclick="launchMailto()" class="w-full py-2.5 px-4 rounded-xl border accent-border text-xs font-semibold flex items-center justify-center gap-2 hover:bg-white/10 transition cursor-pointer">
+          <i data-lucide="mail" class="w-4 h-4 accent-text"></i> Open Default Mail App
+        </button>
+      </div>
+    </div>
+
+    <p class="text-[11px] text-gray-500 pt-4 border-t accent-border">
+      Tip: "Open in Gmail (Browser)" works reliably on Windows &amp; mobile even without Outlook configured.
+    </p>
+  </div>
+
+  <!-- UNIVERSAL MODAL (Project Details / n8n Pipeline / ATS Resume Preview) -->
+  <div id="universalModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-7 space-y-5 relative">
+      <div class="flex items-start justify-between gap-4 border-b accent-border pb-4">
+        <div>
+          <p id="modalBadge" class="font-mono-code text-xs accent-text uppercase tracking-wider"></p>
+          <h3 id="modalTitle" class="font-display text-xl sm:text-2xl font-bold mt-1"></h3>
+        </div>
+        <button onclick="closeUniversalModal()" class="p-2 rounded-lg hover:bg-white/10 cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modalBody" class="space-y-4 text-sm text-gray-300"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBanner" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl accent-bg text-white text-xs font-semibold shadow-2xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Copied to clipboard!
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

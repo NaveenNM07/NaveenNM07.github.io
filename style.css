@@ -1,0 +1,124 @@
+/* ==========================================================================
+   NAVEEN S — PORTFOLIO STYLESHEET (style.css)
+   Theme: Obsidian Midnight & Crimson Eclipse + Blood Moon Mode
+   ========================================================================== */
+
+:root {
+  --bg-primary: #09090e;
+  --bg-secondary: #111119;
+  --bg-glass: rgba(18, 18, 27, 0.72);
+  --accent: #dc2626;
+  --accent-glow: rgba(220, 38, 38, 0.35);
+  --accent-soft: rgba(220, 38, 38, 0.14);
+  --text-main: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border-subtle: rgba(220, 38, 38, 0.24);
+}
+
+body.blood-moon {
+  --bg-primary: #160509;
+  --bg-secondary: #22080e;
+  --bg-glass: rgba(34, 8, 14, 0.78);
+  --accent: #f43f5e;
+  --accent-glow: rgba(244, 63, 94, 0.45);
+  --accent-soft: rgba(244, 63, 94, 0.18);
+  --text-main: #ffe4e6;
+  --text-muted: #fda4af;
+  --border-subtle: rgba(244, 63, 94, 0.36);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.45s ease, color 0.45s ease;
+  overflow-x: hidden;
+}
+
+/* Typography Helpers */
+.font-display {
+  font-family: 'Cinzel', serif;
+}
+
+.font-mono-code {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Smoked Glassmorphism Card */
+.glass-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 10px 35px -10px rgba(0, 0, 0, 0.65);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 14px 40px -8px var(--accent-glow);
+}
+
+/* Theme Accent Utilities */
+.accent-text {
+  color: var(--accent);
+}
+
+.accent-bg {
+  background-color: var(--accent);
+}
+
+.accent-soft-bg {
+  background-color: var(--accent-soft);
+}
+
+.accent-border {
+  border-color: var(--border-subtle);
+}
+
+/* Keyframe Animations */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.spin-slow {
+  animation: slowSpin 28s linear infinite;
+}
+
+.pulse-aura {
+  animation: pulseGlow 4.5s ease-in-out infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 999px;
+}
